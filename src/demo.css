@@ -1,0 +1,51 @@
+/* 独立入口的样式不会加载到原工作台。 */
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f9;color:#161b25;font:16px/1.65 system-ui,"Microsoft Yahei",sans-serif;--blue:#2963ed}
+main{height:100vh;height:100dvh;max-width:760px;margin:auto;display:flex;flex-direction:column;background:white}
+button,input,select,textarea{font:inherit;color:inherit;background:white;border:0;min-width:0}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px;border-radius:11px;flex-shrink:0}
+button:hover{background:#eff4ff;color:var(--blue)}
+svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+header,.progress,.actions,.item,.box{display:flex;align-items:center;justify-content:space-between}
+header{padding:16px 14px 6px;text-align:center}
+strong{font-size:18px}
+small,time{display:block;color:#788190;font-size:12px;text-align:center}
+.progress{margin:0 14px;font-size:12px;color:#657186;gap:10px}
+progress{flex:1;width:0;height:5px;accent-color:var(--blue)}
+.progress b,.link,.start,.item span{color:var(--blue)}
+section{flex:1;overflow:auto;padding:16px 22px 24px;overflow-wrap:anywhere}
+time{margin-bottom:22px;color:#9197a2}
+article,aside,form{margin:0 0 16px;padding:14px 17px;border-radius:19px;width:fit-content;max-width:88%;background:#f5f6f8}
+aside,.primary{margin-left:auto;background:var(--blue);color:white}
+p{margin:9px 0 0}
+.link{padding:0;background:transparent}
+.start{border:1px solid #cdddfd;padding:10px 16px;font-size:15px}
+form{background:white;border:1px solid #e1e6ef;width:100%;max-width:520px;box-shadow:0 4px 18px #132a5209}
+form p,label{font-size:14px;color:#515c6c}
+label{display:block;margin-top:12px}
+label input,select,textarea{display:block;width:100%;border:1px solid #dce1eb;border-radius:9px;padding:8px;margin-top:4px;font-size:16px;color:#161b25}
+textarea{height:120px}
+em{color:#c53636;font-style:normal}
+.actions{margin-top:16px}
+.actions .primary{padding:9px 20px}
+footer{padding:10px 18px max(10px,env(safe-area-inset-bottom))}
+nav{display:flex;gap:9px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
+nav button{font-size:14px;border:1px solid #e3e5ea;padding:8px 12px}
+nav svg{width:18px;height:18px}
+.box{margin:0;max-width:100%;border-radius:21px;padding:8px;box-shadow:0 2px 14px #15223d1c;border:1px solid #eee}
+.box input{flex:1;padding:6px;outline-color:var(--blue)}
+.box .primary{border-radius:50%}
+button:disabled{color:#9ba4b5;background:#f1f3f7;cursor:default}
+footer small{margin-top:10px}
+dialog{width:min(90%,420px);max-height:76dvh;border:0;border-radius:20px;padding:22px;color:inherit}
+dialog::backdrop{background:#13234755}
+.item{width:100%;border-bottom:1px solid #eee;font-size:14px}
+/* 窄屏优先为对话和输入框保留空间。 */
+@media(max-width:480px){
+  section{padding:12px}
+  footer{padding-inline:12px}
+  nav{gap:6px}
+  nav button{padding:7px 9px}
+  form{max-width:100%}
+  article{max-width:93%}
+}
