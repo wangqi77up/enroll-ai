@@ -2,7 +2,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:#f3f5f9;color:#161b25;font:16px/1.65 system-ui,"Microsoft Yahei",sans-serif;--blue:#2963ed}
 main{height:100vh;height:100dvh;max-width:760px;margin:auto;display:flex;flex-direction:column;background:white}
-button,input,select,textarea{font:inherit;color:inherit;background:white;border:0;min-width:0}
+button,input,textarea{font:inherit;color:inherit;background:white;border:0;min-width:0}
 button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px;border-radius:11px;flex-shrink:0}
 button:hover{background:#eff4ff;color:var(--blue)}
 svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
@@ -23,18 +23,22 @@ p{margin:9px 0 0}
 form{background:white;border:1px solid #e1e6ef;width:100%;max-width:520px;box-shadow:0 4px 18px #132a5209}
 form p,label{font-size:14px;color:#515c6c}
 label{display:block;margin-top:12px}
-label input,select,textarea{display:block;width:100%;border:1px solid #dce1eb;border-radius:9px;padding:8px;margin-top:4px;font-size:16px;color:#161b25}
+label input:not([type=radio]),textarea{display:block;width:100%;border:1px solid #dce1eb;border-radius:9px;padding:8px;margin-top:4px;font-size:16px;color:#161b25}
 textarea{height:120px}
 em{color:#c53636;font-style:normal}
 .actions{margin-top:16px}
 .actions .primary{padding:9px 20px}
-footer{padding:10px 18px max(10px,env(safe-area-inset-bottom))}
-nav{display:flex;gap:9px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
-nav button{font-size:14px;border:1px solid #e3e5ea;padding:8px 12px}
-nav svg{width:18px;height:18px}
-.box{margin:0;max-width:100%;border-radius:21px;padding:8px;box-shadow:0 2px 14px #15223d1c;border:1px solid #eee}
-.box input{flex:1;padding:6px;outline-color:var(--blue)}
-.box .primary{border-radius:50%}
+/* 浅灰底栏保留系统安全区，两侧图标提供完整触控热区。 */
+footer{background:#f7f7f7;border-top:1px solid #e6e6e6;padding:6px 3px calc(6px + env(safe-area-inset-bottom))}
+.box{margin:0;max-width:100%;border:0;box-shadow:none;background:transparent;border-radius:0;padding:0;gap:3px}
+.box .tool{width:44px;height:44px;background:transparent;color:#191919;padding:8px}
+.tool svg{width:27px;height:27px;stroke-width:1.5}
+.box input,.box .hold{flex:1;border-radius:6px;padding:0 10px;height:40px;font-size:16px;background:white;color:#191919}
+.box .hold{font-weight:600;letter-spacing:1px}
+.box .primary{padding:5px 10px;border-radius:6px;margin-right:5px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);padding:12px 6px 4px;gap:5px}
+nav button{font-size:13px;flex-direction:column;padding:10px 0}
+nav small{grid-column:1/-1}
 button:disabled{color:#9ba4b5;background:#f1f3f7;cursor:default}
 footer small{margin-top:10px}
 dialog{width:min(90%,420px);max-height:76dvh;border:0;border-radius:20px;padding:22px;color:inherit}
@@ -43,9 +47,72 @@ dialog::backdrop{background:#13234755}
 /* 窄屏优先为对话和输入框保留空间。 */
 @media(max-width:480px){
   section{padding:12px}
-  footer{padding-inline:12px}
-  nav{gap:6px}
-  nav button{padding:7px 9px}
   form{max-width:100%}
   article{max-width:93%}
 }
+
+
+/* 本机预览不挤占移动端输入空间。打印仅保留已确认摘要。 */
+form img{display:block;max-width:100%;max-height:220px;margin:auto}
+dialog input{max-width:100%;margin-block:12px}
+dialog p,.summary{overflow-wrap:anywhere;white-space:pre-wrap}
+@media print{
+  body,main,section,.summary{background:white;height:auto;display:block;overflow:visible;max-width:none}
+  header,footer,.progress,section>:not(.summary),.summary button,dialog{display:none}
+  .summary p{break-inside:avoid}
+}
+
+
+/* 阻止长按时出现选词菜单或页面滚动，使松手和上滑手势保持稳定。 */
+.hold{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.box .hold[aria-pressed=true]{background:var(--blue);color:white}
+.playback{display:flex;align-items:center;margin:6px 0;font-size:13px}
+.playback audio{min-width:0;flex:1;height:36px}
+footer .link{font-size:13px;margin:5px 0}
+footer [role=status]{color:var(--blue);margin:6px 0}
+
+
+/* 两个选项等宽排列，整块可点，保留原生单选圆点与键盘焦点。 */
+.choices{border:0;padding:0;margin:12px 0 0;min-width:0;font-size:14px;color:#515c6c}
+.choices legend{padding:0}
+.choices div{display:flex;gap:10px;margin-top:4px}
+.choices label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;margin:0;min-height:44px;border:1px solid #dce1eb;border-radius:9px;font-size:16px;color:#161b25;cursor:pointer}
+.choices input{margin:0;width:16px;height:16px;accent-color:var(--blue)}
+.choices label:has(:checked){border-color:var(--blue);background:#eff4ff;color:var(--blue);font-weight:600}
+.choices label:has(:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+
+
+/* 英文与中文标题同行，窄屏自然换行并保持次级视觉层次。 */
+.english{color:#899cab;font-size:13px;font-weight:400;letter-spacing:0}
+strong .english{font-size:14px}
+
+
+/* 声明确认框保持行内尺寸，附件与签名摘要按卡片宽度缩放。 */
+.declaration input[type=checkbox]{display:inline-block;width:auto;margin-right:8px}
+.summary img,.signature img{max-width:100%;max-height:160px}
+
+
+/* 论述题完整英文独立成行，与中文问题对应。 */
+.essay-question>.english{display:block;margin-top:5px;line-height:1.6}
+
+
+/* 三项附件菜单均分底栏宽度。 */
+nav{grid-template-columns:repeat(3,1fr)}
+
+
+/* 组合必填说明紧邻经营数据，避免误认为公司资产也能抵扣。 */
+.finance-note{padding:12px;background:#f5f8fc;border:1px solid #e1e8f1;border-radius:6px}
+.finance-note .english{display:block;margin-top:6px}
+
+
+/* 申请原因引导仅作为占位提示，输入后隐藏，不计入填写内容。 */
+.application-reason::placeholder{color:#98a2b3;font-size:13px;line-height:1.6;opacity:1}
+
+
+/* 原文留在输入框内，建议单独展示供核对。 */
+.polish-tools{display:flex;align-items:center;gap:10px;font-size:14px;margin-top:6px}
+.polish-tools span{margin-right:auto;color:#667085}
+.polish-tools .link{padding:6px 12px;background:#edf3ff;border-radius:8px}
+.polish-tools .link:disabled{color:#8893a4;background:#f3f4f6}
+.revision{padding:12px;background:#f5f8fe;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.revision small{text-align:left}
